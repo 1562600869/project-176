@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navbar 导航栏组件 - CSS 使用文档</title>
+  <link rel="stylesheet" href="navbar.css" />
+  <style>
+    /* ---------- 文档页面样式（非组件部分） ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1a202c;
+      background: #f7fafc;
+      line-height: 1.7;
+    }
+
+    .doc-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 22px; margin-top: 48px; margin-bottom: 16px; color: #2d3748; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    h3 { font-size: 17px; margin-top: 32px; margin-bottom: 10px; color: #4a5568; }
+
+    p { margin-bottom: 14px; color: #4a5568; }
+
+    .doc-subtitle { color: #718096; font-size: 15px; margin-bottom: 32px; }
+
+    .doc-demo {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin: 24px 0;
+      overflow: hidden;
+    }
+    .doc-demo__label {
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #a0aec0;
+      background: #f7fafc;
+      border-bottom: 1px solid #e2e8f0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    code {
+      background: #edf2f7;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #c53030;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    pre {
+      background: #1a202c;
+      color: #e2e8f0;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 16px 0;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    .doc-table th,
+    .doc-table td {
+      padding: 10px 14px;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+    }
+    .doc-table th {
+      background: #f7fafc;
+      font-weight: 600;
+      color: #4a5568;
+    }
+    .doc-table td code {
+      font-size: 12px;
+    }
+
+    .doc-tip {
+      background: #ebf8ff;
+      border-left: 4px solid #3182ce;
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin: 20px 0;
+      font-size: 14px;
+      color: #2a4365;
+    }
+  </style>
+</head>
+<body>
+
+<!-- =============================================
+     Live Demo: 导航栏组件
+     ============================================= -->
+<nav class="navbar">
+  <a class="navbar__brand" href="#">MyApp</a>
+  <ul class="navbar__menu">
+    <li><a class="navbar__item navbar__item--active" href="#">首页</a></li>
+    <li><a class="navbar__item" href="#">产品</a></li>
+    <li><a class="navbar__item" href="#">解决方案</a></li>
+    <li><a class="navbar__item" href="#">文档中心</a></li>
+    <li><a class="navbar__item" href="#">定价</a></li>
+    <li><a class="navbar__item" href="#">关于我们</a></li>
+  </ul>
+  <div class="navbar__actions">
+    <a class="navbar__item" href="#">登录</a>
+    <a class="navbar__item" href="#">注册</a>
+  </div>
+</nav>
+
+<!-- =============================================
+     文档正文
+     ============================================= -->
+<div class="doc-container">
+
+  <h1>Navbar 导航栏组件</h1>
+  <p class="doc-subtitle">CSS 使用文档 &mdash; Class 命名结构、悬浮高亮与激活状态说明</p>
+
+  <!-- ===== Class 命名结构 ===== -->
+  <h2>1. Class 命名结构</h2>
+  <p>
+    本组件采用 <strong>BEM（Block-Element-Modifier）</strong> 命名规范，
+    以 <code>.navbar</code> 作为顶层 Block，所有子元素和状态修饰符均以此为前缀。
+  </p>
+
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th>Class 名称</th>
+        <th>类型</th>
+        <th>说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>.navbar</code></td>
+        <td>Block</td>
+        <td>导航栏外层容器，使用 Flexbox 横向布局，承载品牌标识、菜单列表和操作区</td>
+      </tr>
+      <tr>
+        <td><code>.navbar__brand</code></td>
+        <td>Element</td>
+        <td>品牌 / Logo 区域，位于菜单左侧，字号较大且加粗</td>
+      </tr>
+      <tr>
+        <td><code>.navbar__menu</code></td>
+        <td>Element</td>
+        <td>菜单列表容器（<code>&lt;ul&gt;</code>），使用 Flexbox 横向排列子项，无列表样式</td>
+      </tr>
+      <tr>
+        <td><code>.navbar__item</code></td>
+        <td>Element</td>
+        <td>单个菜单项 / 导航链接，支持悬浮和激活两种交互状态</td>
+      </tr>
+      <tr>
+        <td><code>.navbar__item--active</code></td>
+        <td>Modifier</td>
+        <td>当前激活状态的菜单项，需手动添加到对应的 <code>.navbar__item</code> 上</td>
+      </tr>
+      <tr>
+        <td><code>.navbar__actions</code></td>
+        <td>Element</td>
+        <td>右侧操作区容器（如登录、注册按钮），通过 <code>margin-left: auto</code> 自动推到右端</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>HTML 结构示例</h3>
+<pre><code>&lt;nav class="navbar"&gt;
+  &lt;a class="navbar__brand" href="#"&gt;MyApp&lt;/a&gt;
+
+  &lt;ul class="navbar__menu"&gt;
+    &lt;li&gt;&lt;a class="navbar__item navbar__item--active" href="#"&gt;首页&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="navbar__item" href="#"&gt;产品&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="navbar__item" href="#"&gt;文档中心&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;div class="navbar__actions"&gt;
+    &lt;a class="navbar__item" href="#"&gt;登录&lt;/a&gt;
+    &lt;a class="navbar__item" href="#"&gt;注册&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+
+  <!-- ===== 悬浮高亮 ===== -->
+  <h2>2. 悬浮高亮（Hover）</h2>
+  <p>
+    当鼠标移入 <code>.navbar__item</code> 时，组件通过 <code>:hover</code> 伪类触发以下视觉变化：
+  </p>
+
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th>属性</th>
+        <th>默认值</th>
+        <th>悬浮值</th>
+        <th>说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>background-color</code></td>
+        <td>透明</td>
+        <td><code>#edf2f7</code></td>
+        <td>浅灰色背景，提供柔和的反馈</td>
+      </tr>
+      <tr>
+        <td><code>color</code></td>
+        <td><code>#4a5568</code></td>
+        <td><code>#1a202c</code></td>
+        <td>文字颜色加深，增强对比度</td>
+      </tr>
+      <tr>
+        <td>底部指示条 <code>width</code></td>
+        <td><code>0</code></td>
+        <td><code>40%</code></td>
+        <td>底部装饰条从中心向两侧展开，暗示可点击</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>所有属性均通过 <code>transition: 0.2s ease</code> 进行平滑过渡，确保交互体验流畅。</p>
+
+  <h3>悬浮效果 CSS</h3>
+<pre><code>/* 悬浮高亮 */
+.navbar__item:hover {
+  background-color: var(--navbar-item-hover-bg);   /* #edf2f7 */
+  color: var(--navbar-item-hover-color);           /* #1a202c */
+}
+
+/* 悬浮时底部指示条微展开 */
+.navbar__item:hover::after {
+  width: 40%;
+}</code></pre>
+
+  <div class="doc-tip">
+    <strong>提示：</strong>底部指示条使用 <code>::after</code> 伪元素实现，
+    通过 <code>left: 50%</code> + <code>transform: translateX(-50%)</code> 使其始终居中，
+    宽度从 <code>0</code> 过渡到目标百分比，形成从中心向两侧展开的动画效果。
+  </div>
+
+  <!-- ===== 激活状态 ===== -->
+  <h2>3. 当前激活状态（Active）</h2>
+  <p>
+    当前所在页面对应的菜单项需要手动添加 <code>.navbar__item--active</code> 修饰类。
+    激活状态与悬浮状态可叠加，激活项在悬浮时保持激活色不变。
+  </p>
+
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th>属性</th>
+        <th>默认值</th>
+        <th>激活值</th>
+        <th>说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>color</code></td>
+        <td><code>#4a5568</code></td>
+        <td><code>#2b6cb0</code></td>
+        <td>品牌蓝色，突出当前页</td>
+      </tr>
+      <tr>
+        <td><code>font-weight</code></td>
+        <td><code>normal</code></td>
+        <td><code>600</code></td>
+        <td>半粗体，增强视觉权重</td>
+      </tr>
+      <tr>
+        <td>底部指示条 <code>width</code></td>
+        <td><code>0</code></td>
+        <td><code>70%</code></td>
+        <td>指示条更宽，明确标识当前位置</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>激活状态 CSS</h3>
+<pre><code>/* 激活状态 */
+.navbar__item--active {
+  color: var(--navbar-item-active-color);   /* #2b6cb0 */
+  font-weight: 600;
+}
+
+/* 激活态底部指示条完全展开 */
+.navbar__item--active::after {
+  width: 70%;
+}
+
+/* 激活态悬浮时保持激活色 */
+.navbar__item--active:hover {
+  color: var(--navbar-item-active-color);
+}</code></pre>
+
+  <h3>激活 + 悬浮叠加效果演示</h3>
+  <div class="doc-demo">
+    <div class="doc-demo__label">Live Preview</div>
+    <nav class="navbar" style="border: none; box-shadow: none;">
+      <ul class="navbar__menu">
+        <li><a class="navbar__item navbar__item--active" href="javascript:void(0)">当前页（激活 + 可悬浮）</a></li>
+        <li><a class="navbar__item" href="javascript:void(0)">普通项（悬浮试试）</a></li>
+        <li><a class="navbar__item" href="javascript:void(0)">另一个页面</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- ===== CSS 自定义属性 ===== -->
+  <h2>4. CSS 自定义属性（主题定制）</h2>
+  <p>
+    所有颜色和尺寸均通过 CSS 自定义属性（Custom Properties）定义在 <code>:root</code> 中，
+    可在不修改组件源码的前提下覆盖变量实现主题定制。
+  </p>
+
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th>变量名</th>
+        <th>默认值</th>
+        <th>用途</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>--navbar-bg</code></td><td><code>#ffffff</code></td><td>导航栏背景色</td></tr>
+      <tr><td><code>--navbar-border</code></td><td><code>#e2e8f0</code></td><td>底部分割线颜色</td></tr>
+      <tr><td><code>--navbar-item-color</code></td><td><code>#4a5568</code></td><td>菜单项默认文字色</td></tr>
+      <tr><td><code>--navbar-item-hover-bg</code></td><td><code>#edf2f7</code></td><td>悬浮背景色</td></tr>
+      <tr><td><code>--navbar-item-hover-color</code></td><td><code>#1a202c</code></td><td>悬浮文字色</td></tr>
+      <tr><td><code>--navbar-item-active-color</code></td><td><code>#2b6cb0</code></td><td>激活状态文字色及指示条颜色</td></tr>
+      <tr><td><code>--navbar-shadow</code></td><td><code>0 1px 3px rgba(0,0,0,0.08)</code></td><td>导航栏阴影</td></tr>
+      <tr><td><code>--navbar-height</code></td><td><code>56px</code></td><td>导航栏高度</td></tr>
+      <tr><td><code>--navbar-radius</code></td><td><code>6px</code></td><td>菜单项圆角</td></tr>
+      <tr><td><code>--navbar-transition</code></td><td><code>0.2s ease</code></td><td>过渡动画时长与缓动</td></tr>
+    </tbody>
+  </table>
+
+  <h3>暗色主题覆盖示例</h3>
+<pre><code>:root {
+  --navbar-bg: #1a202c;
+  --navbar-border: #2d3748;
+  --navbar-item-color: #a0aec0;
+  --navbar-item-hover-bg: #2d3748;
+  --navbar-item-hover-color: #e2e8f0;
+  --navbar-item-active-color: #63b3ed;
+  --navbar-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}</code></pre>
+
+  <!-- ===== 使用注意事项 ===== -->
+  <h2>5. 使用注意事项</h2>
+
+  <h3>5.1 激活状态的管理</h3>
+  <p>
+    <code>.navbar__item--active</code> 类需要通过 JavaScript 或服务端渲染动态添加。
+    同一时刻只应有一个菜单项处于激活状态。
+  </p>
+<pre><code>// JavaScript 示例：点击切换激活状态
+document.querySelectorAll('.navbar__item').forEach(item => {
+  item.addEventListener('click', (e) => {
+    document.querySelector('.navbar__item--active')
+      ?.classList.remove('navbar__item--active');
+    e.currentTarget.classList.add('navbar__item--active');
+  });
+});</code></pre>
+
+  <h3>5.2 菜单项的语义化标签</h3>
+  <p>
+    推荐使用 <code>&lt;a&gt;</code> 标签作为菜单项载体以保证可访问性。
+    如果使用 <code>&lt;button&gt;</code> 或其他标签，需补充 <code>role</code> 和 <code>aria-</code> 属性。
+  </p>
+
+  <h3>5.3 浏览器兼容性</h3>
+  <p>
+    本组件使用了 CSS Custom Properties、Flexbox、<code>::after</code> 伪元素和 <code>transition</code>，
+    兼容所有现代浏览器（Chrome 49+、Firefox 31+、Safari 9.1+、Edge 15+）。
+  </p>
+
+</div>
+
+<!-- 交互脚本 -->
+<script>
+  // 点击切换激活状态
+  document.querySelectorAll('.navbar__menu .navbar__item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      const menu = item.closest('.navbar__menu');
+      const current = menu.querySelector('.navbar__item--active');
+      if (current) current.classList.remove('navbar__item--active');
+      item.classList.add('navbar__item--active');
+    });
+  });
+</script>
+
+</body>
+</html>
